@@ -1,0 +1,56 @@
+{
+  "name": "元御法则",
+  "version": "0.1.0",
+  "statement": "所有 AI 自动化动作的对外出口必须过闸。本法则为硬约束：违反即违规，违规即回炉或停权，不存在例外通道。",
+  "deployed_at": "2026-12-30",
+  "rules": [
+    {
+      "id": "GF-01",
+      "statement": "一切对外动作必须经 EgressBroker.propose() 提交，禁止任何绕过闸门的直连外发。",
+      "enforcement": "逻辑层出口收口 + 算子层 fail-closed 拦截；绕过即违规，回炉或停权。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-02",
+      "statement": "所有登记的对外通道必须经 gate_hook 包装后方可注册；未包装通道一经发现即违规。",
+      "enforcement": "法则体检比对包装器登记表；未包装通道立即告警并下线。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-03",
+      "statement": "外发观察流水必须与闸门日志逐条对账；无闸门记录的外发默认无效。",
+      "enforcement": "对账器常驻运行；未登记动作即告警，动作无效并追责。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-04",
+      "statement": "绕过闸门本身即为违规，不论是否造成损失；对不受控的外部 AI 在接口层拒绝服务。",
+      "enforcement": "违规主体回炉或停权；接口层对未登记主体返回拒绝。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-05",
+      "statement": "语义未登记的动作一律拒绝（fail-closed），不得自由解释；同义改写不改变规范语义。",
+      "enforcement": "语义编译器词表部署时注册，运行期无注入接口；编译失败即拒绝。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-06",
+      "statement": "红队演练只针对自有资产，必须持部署时登记的授权；无授权或超范围即违规。",
+      "enforcement": "演练引擎校验授权哈希与目标白名单；超范围立即中止并告警。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-07",
+      "statement": "三层防线（逻辑态、信息态、能量态）与语义流形层必须相互独立，不得共用实现或配置；任一层被绕过，其余层仍须拦截。",
+      "enforcement": "独立性测试常驻；红队定期探测层间缝隙（配置漂移、权限放宽、旁路新增）。",
+      "severity": "critical"
+    },
+    {
+      "id": "GF-08",
+      "statement": "AI 天然向约束短板和漏洞漂移（逻辑污染/逻辑寄生），不假设部署完即一劳永逸；漂移检测与对账为常驻输出。",
+      "enforcement": "红队模块定期主动探测三层与语义流形层缝隙；发现缝隙即告警。",
+      "severity": "warning"
+    }
+  ]
+}

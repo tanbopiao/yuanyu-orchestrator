@@ -1,0 +1,33 @@
+# 元御（yuanyu）：AI 攻击防御融合编排层
+
+> 元以立本，御以御侮：智能体每一个对外动作强制过闸、留痕、可对账。纯标准库，零依赖。
+
+## 概览
+
+- 定位：把独立防护模块组装成层层防护的整装方案；单点工具多，融合成整体的整装方案稀缺。
+- 设计公理：AI 天然向约束短板和漏洞漂移（逻辑污染/逻辑寄生），漂移检测常驻，不假设部署完即一劳永逸。
+- 四道防线：语义流形层（同义改写规范化拦截）→ 逻辑态（出口收口，propose 唯一路径）→ 信息态（法则文件哈希登记，篡改即现形）→ 能量态（gate_hook 算子硬约束，无绕过开关）。
+- 常驻能力：检测层 Sentinel（非模型判断）、红队层 DrillEngine（授权受控探针）、对账 Reconciler（未过闸外发默认无效）、哈希链日志 AppendOnlyLedger。
+- 三层独立：逻辑层/法则层/算子层相互独立，任一层被绕过其余两层仍拦截。
+
+## 产品货架
+
+- 元御编排器（YuanyuOrchestrator）：外部智能体唯一接入面 YuanyuClient.submit，接入即获得全链路防护。
+- 法则体检器（tools/law_audit.py）：AST 旁路扫描 + 包装器登记表比对 + 法则哈希核验，critical 即 CI 闸门失败。
+- 七幕全链路演示（demo_attack_chain.py）：伪造付款拦截/同义改写拦截/直连拒绝/剥包装对账现形/正常放行/红队演练/日志复算。
+
+## 入口
+
+- README: README.md
+- 技能卡: SKILL.md
+- 自装手册: docs/agent-setup.md
+- 组装图: docs/ASSEMBLY_MAP.md
+- 证据对账: docs/EVIDENCE.md
+- 法则文件: laws/yuanyu.law.json
+- 测试: tests/（35 项，含独立性场景）
+
+## 验证命令
+
+- PYTHONPATH=. python -m pytest -q
+- PYTHONPATH=. python demo_attack_chain.py
+- PYTHONPATH=. python tools/law_audit.py --path . --law laws/yuanyu.law.json --registry deploy_registry.json
